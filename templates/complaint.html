@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}Submit a Report | SafeSpace{% endblock %}
+{% block content %}<section class="form-layout wrap"><aside class="form-aside"><span class="eyebrow">CONFIDENTIAL REPORTING</span><h1>We are here<br>to <em>listen.</em></h1><p>Share the details of your concern using the secure form. Fields marked with * are required.</p><div class="aside-note"><span>◈</span><div><b>Your identity is not requested</b><small>This form does not ask for your name or email. Your written description may still contain identifying details, so share thoughtfully.</small></div></div><a class="text-link" href="{{ url_for('home') }}">← Back to home</a></aside>
+<div class="form-card"><div class="form-card-head"><div><span class="eyebrow">REPORT DETAILS</span><h2>Anonymous complaint form</h2></div><span class="secure-pill">⌑ Secure form</span></div>
+{% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+<form action="{{ url_for('submit_complaint') }}" method="POST" class="report-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label for="category">Complaint category <span>*</span></label><select id="category" name="category" required><option value="">Choose a category</option><option>Verbal Harassment</option><option>Physical Harassment</option><option>Sexual Harassment</option><option>Online Harassment</option><option>Other</option></select>
+<label for="incident_date">Date of incident <span>*</span></label><input type="date" id="incident_date" name="incident_date" max="{{ today }}" required>
+<label for="department">Department <small>(optional)</small></label><input type="text" id="department" name="department" maxlength="100" placeholder="e.g. Human Resources">
+<label for="description">What happened? <span>*</span></label><textarea id="description" name="description" maxlength="5000" rows="6" required placeholder="Describe the incident, including relevant context..."></textarea><div class="field-hint">Maximum 5,000 characters. Please do not include passwords or unnecessary personal information.</div>
+<label for="additional_details">Additional details <small>(optional)</small></label><textarea id="additional_details" name="additional_details" maxlength="2000" rows="3" placeholder="Any other information you would like to share..."></textarea>
+<div class="form-consent"><span>ⓘ</span><p>After submission, a unique reference ID will be displayed. Save it for your records. This demonstration portal is not an emergency service.</p></div>
+<button class="btn btn-primary btn-submit" type="submit">Submit confidential report <span>↗</span></button>
+</form></div></section>{% endblock %}

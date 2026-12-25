@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}SafeSpace | Confidential Reporting{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <div class="hero-copy"><span class="eyebrow"><span class="pulse"></span> A safer workplace starts with being heard</span>
+    <h1>Your voice matters.<br><em>Your privacy matters.</em></h1>
+    <p>A confidential channel to report workplace harassment concerns. Share what happened securely with the authorised review team.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('complaint') }}">Submit a report <span>↗</span></a><a class="text-link" href="#how-it-works">How it works <span>↓</span></a></div>
+    <div class="trust-row"><span>✓ No name field required</span><span>✓ Restricted admin access</span><span>✓ Mobile friendly</span></div>
+  </div>
+  <div class="hero-art" aria-label="Privacy and protection illustration"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>✓</span></div><div class="float-card card-top"><span class="mini-icon">✦</span><span><b>Confidential</b><small>Your report is private</small></span></div><div class="float-card card-bottom"><span class="mini-icon green">✓</span><span><b>Secure submission</b><small>Protected admin access</small></span></div><div class="art-caption">A respectful space to speak up</div></div>
+</section>
+<section class="info-strip"><div><strong>01</strong><span>Share your concern</span></div><div><strong>02</strong><span>Receive a reference ID</span></div><div><strong>03</strong><span>Authorised team reviews it</span></div></section>
+<section class="section wrap" id="how-it-works"><div class="section-heading"><span class="eyebrow">A simple, careful process</span><h2>Speak up with confidence.</h2><p>Designed to make reporting accessible while treating every concern with dignity.</p></div>
+  <div class="feature-grid"><article class="feature-card"><span class="feature-icon">◈</span><h3>Anonymous form</h3><p>The form does not ask for your name or email. Avoid adding identifying details in the description if you wish to remain anonymous.</p></article><article class="feature-card"><span class="feature-icon">⌁</span><h3>Confidential handling</h3><p>Submitted reports are visible only after an administrator signs in to the restricted dashboard.</p></article><article class="feature-card"><span class="feature-icon">◎</span><h3>Clear follow-up</h3><p>Keep your generated reference ID. The administrator can update the report status during review.</p></article></div>
+</section>
+<section class="cta-band wrap"><div><span class="eyebrow">You deserve to feel safe</span><h2>Ready to share a concern?</h2><p>Take your time. Provide only the information you feel comfortable sharing.</p></div><a class="btn btn-light" href="{{ url_for('complaint') }}">Start a report <span>↗</span></a></section>
+{% endblock %}
